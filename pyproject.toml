@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codechu-config"
+version = "0.1.0"
+description = "Schema-driven config with JSON+TOML backends, dotted-key access, atomic save, and migrations."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Codechu" }]
+keywords = ["config", "configuration", "schema", "json", "toml", "settings"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = []
+
+[project.optional-dependencies]
+toml = ["tomli_w>=1.0"]
+dev = ["pytest>=7.0", "pytest-cov>=4.1", "ruff>=0.4", "tomli_w>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/codechu/codechu-config-py"
+Source = "https://github.com/codechu/codechu-config-py"
+Issues = "https://github.com/codechu/codechu-config-py/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

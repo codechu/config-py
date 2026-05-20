@@ -1,9 +1,16 @@
 ```text
-              .    .  c o d e c h u  .    .
-           .   \  |  /  c o n f i g  \  |   .
-        ((((( ── (( ⚙ )) ──────────── (( ⚙ )) ── )))))
-           '   /  |  \                /  |   '
-              '    '  schema · dotted · atomic
+━━━━━━━━━━━━ c o d e c h u  ·  c o n f i g ━━━━━━━━━━━━
+
+   Schema({                           Config(schema, path)
+     "language": Field(str,                │
+       default="en",                       ├─ .load()    ← run migrations
+       choices=["en","tr"]),               ├─ .set(k, v) ← validate on set
+     "watchdog.threshold":                 ├─ .save()    ← atomic fsync+rename
+       Field(int,                          └─ cfg["k"]   ← dict sugar
+       range=(0, 100)),
+   })                                  JSON / TOML, dotted keys, migrations
+
+━━━━ validates on set. saves atomically. migrates on load. ━━━━
 ```
 
 [![PyPI](https://img.shields.io/pypi/v/codechu-config.svg)](https://pypi.org/project/codechu-config/)
@@ -18,13 +25,6 @@
 Schema-driven configuration for Python. JSON + TOML backends,
 dotted-key access, atomic save, forward migrations. Pure stdlib;
 `tomli_w` is an optional extra for writing TOML.
-
-```text
-schema  →  Config(schema, path)  →  .set(key, val)   ← validate
-                                    .save()          ← atomic write
-                                    .load()          ← run migrations
-                                    cfg["key"]       ← dict-style get
-```
 
 ## Install
 

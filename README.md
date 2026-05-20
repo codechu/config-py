@@ -32,7 +32,7 @@ pip install "codechu-config[toml]"   # adds TOML write support
   structure; `cfg.get("watchdog.threshold")` reads it back.
 - **Atomic save** — tempfile-in-same-dir + `fsync` + `os.replace`. A
   crash mid-write leaves the previous content intact, never garbage.
-  If [`codechu-fs`](https://github.com/codechu/codechu-fs-py) is
+  If [`codechu-fs`](https://github.com/codechu/fs-py) is
   installed it is used transparently; otherwise the stdlib fallback
   ships in-package.
 - **Migrations** — point the `Config` at a list of callables; they run

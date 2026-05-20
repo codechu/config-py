@@ -29,9 +29,9 @@ toml = ["tomli_w>=1.0"]
 dev = ["pytest>=7.0", "pytest-cov>=4.1", "ruff>=0.4", "tomli_w>=1.0"]
 
 [project.urls]
-Homepage = "https://github.com/codechu/codechu-config-py"
-Source = "https://github.com/codechu/codechu-config-py"
-Issues = "https://github.com/codechu/codechu-config-py/issues"
+Homepage = "https://github.com/codechu/config-py"
+Source = "https://github.com/codechu/config-py"
+Issues = "https://github.com/codechu/config-py/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
